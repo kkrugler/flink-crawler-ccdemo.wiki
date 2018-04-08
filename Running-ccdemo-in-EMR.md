@@ -56,7 +56,18 @@ The instructions below are written with the intention of all files that are need
     1. `export HADOOP_CONF_DIR=/etc/hadoop/conf`
     1. `export AWS_ACCESS_KEY_ID=xxxxx`
     1. `export AWS_SECRET_KEY=yyyyy`
-    1. ./bin/flink run -m yarn-cluster -yn 2 -p 4 ../ccdemo/ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar -commoncrawl 2017-22 -cachedir /home/hadoop/ccdemo/common-crawl-cache -seedurls ../ccdemo/common-crawl-seed-urls.txt -maxfetchers 10 -maxthreads 20 -forcecrawldelay 0 -maxcontentsize 300000 -outputfile ../ccdemo/ccdemo-content
+    1. 
+
+        ./bin/flink run -m yarn-cluster -yn 2 -p 4 ../ccdemo/ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar \
+		-commoncrawl 2017-22 \
+		-cachedir /home/hadoop/ccdemo/common-crawl-cache \
+		-seedurls ../ccdemo/common-crawl-seed-urls.txt \
+		-fetcherspertask 50 \
+		-forcecrawldelay 0 \
+		-maxcontentsize 300000 \
+		-htmlonly \
+		-nolengthen \
+		-outputfile ../ccdemo/ccdemo-content
 
 1. In the Resource Manager UI you should now see an Application running. Click on the ApplicationMaster link for it to see the Flink Job Manager UI
 
