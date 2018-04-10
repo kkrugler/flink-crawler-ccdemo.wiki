@@ -15,22 +15,22 @@ This should generate the ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar under the ta
 ### Set up an EMR cluster
 The instructions below are written with the intention of all files that are needed to be archived in S3. You may choose to directly upload the files to the EMR master node.
 
-1. Upload ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar to s3://<your-s3-bucket>/ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar.
-1. Upload your seed URLs to s3://<your-s3-bucket>/common-crawl-seed-urls.txt.
+1. Upload ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar to s3://`<your-s3-bucket>`/ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar.
+1. Upload your seed URLs to s3://`<your-s3-bucket>`/common-crawl-seed-urls.txt.
 1. Log into the AWS Console using your credentials.
 1. Use the EMR Console to create a cluster using the Advanced Options: 
     1. Select release 5.8.0 with just the Hadoop 2.7.3 application selected.
     1. Click Next to get to the Hardware Configuration
-    	11. Ensure that your are launching into EC2-classic  (and not a VPC)
-    	11. Under Node Type select
-    		111. one master node with using an m1.large instance
-		111. two core nodes using m1.large instances
-	1. Click Next to get to the General Cluster Settings
-		11. Set the Name to "ccdemo-test-cluster"
-    	11. Logging to: s3://<your-s3-bucket>/<aws-logs-dir>/
+    	1. Ensure that your are launching into EC2-classic  (and not a VPC)
+    	1. Under Node Type select 
+    	    * one master node with using an m1.large instance
+            * two core nodes using m1.large instances
+	1. Click Next to get to the General Cluster Settings 
+          * Set the Name to "ccdemo-test-cluster" 
+          * Logging to: s3://`<your-s3-bucket>/<aws-logs-dir>`/ 
     1. Click Next to get to the Security Options
-	    11. EC2 key pair: <your key pair>
-    	11. verify EC2 security groups (Default ElasticMapReduce-master and ElasticMapReduce-slave) and start the cluster
+        * EC2 key pair: `<your key pair>`
+        * verify EC2 security groups (Default ElasticMapReduce-master and ElasticMapReduce-slave) and start the cluster
 
 ### Run the job
 1. (Make sure your **EMR socks proxy localhost** FoxyProxy configuration is active - see [Accessing the Yarn Flink UI in EMR via an SSH tunnel](https://github.com/ScaleUnlimited/flink-crawler/wiki/Accessing-the-Yarn-Flink-UI-in-EMR-via-an-SSH-tunnel))
