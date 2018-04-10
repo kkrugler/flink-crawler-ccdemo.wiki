@@ -58,16 +58,15 @@ The instructions below are written with the intention of all files that are need
     1. `export AWS_SECRET_KEY=yyyyy`
     1. 
 
-        ./bin/flink run -m yarn-cluster -yn 2 -p 4 ../ccdemo/ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar \
+        ./bin/flink run -m yarn-cluster -yn 4 -p 1 ../ccdemo/ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar \
 		-commoncrawl 2017-22 \
-		-cachedir /home/hadoop/ccdemo/common-crawl-cache \
 		-seedurls ../ccdemo/common-crawl-seed-urls.txt \
 		-fetcherspertask 50 \
 		-forcecrawldelay 0 \
 		-maxcontentsize 300000 \
 		-htmlonly \
 		-nolengthen \
-		-outputfile ../ccdemo/ccdemo-content
+		-outputfile s3://<your-s3-bucket>/ccdemo-output
 
 1. In the Resource Manager UI you should now see an Application running. Click on the ApplicationMaster link for it to see the Flink Job Manager UI
 
