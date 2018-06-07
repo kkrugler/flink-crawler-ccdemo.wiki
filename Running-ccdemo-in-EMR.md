@@ -44,9 +44,9 @@ The instructions below are written with the intention of all files that are need
     1. `hadoop fs -copyToLocal s3n://<your-s3-bucket>/ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar .`
     1. `hadoop fs -copyToLocal s3n://<your-s3-bucket>/common-crawl-seed-urls.txt .`
     1. `cd ..`
-    1. `wget https://archive.apache.org/dist/flink/flink-1.4.0/flink-1.4.0-bin-hadoop27-scala_2.11.tgz`
-    1. `tar xzf flink-1.4.0-bin-hadoop27-scala_2.11.tgz`
-    1. `cd flink-1.4.0`
+    1. `wget https://archive.apache.org/dist/flink/flink-1.5.0/flink-1.5.0-bin-hadoop27-scala_2.11.tgz`
+    1. `tar xzf flink-1.5.0-bin-hadoop27-scala_2.11.tgz`
+    1. `cd flink-1.5.0`
     1. Edit the conf/log4j.properties file to add 
 
         `log4j.logger.com.scaleunlimited.flinkcrawler=DEBUG`  
