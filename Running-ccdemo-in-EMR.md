@@ -53,20 +53,25 @@ The instructions below are written with the intention of all files that are need
         `log4j.logger.com.scaleunlimited.ccdemo=DEBUG`
 
     1. Edit conf/flink-conf.yaml to set `taskmanager.heap.mb: 1500`
-    1. `export HADOOP_CONF_DIR=/etc/hadoop/conf`
-    1. `export AWS_ACCESS_KEY_ID=xxxxx`
-    1. `export AWS_SECRET_KEY=yyyyy`
-    1. 
+    1. Set up the following exports 
 
-        ./bin/flink run -m yarn-cluster -yn 4 -p 1 ../ccdemo/ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar \
-		-commoncrawl 2017-22 \
-		-seedurls ../ccdemo/common-crawl-seed-urls.txt \
-		-fetcherspertask 50 \
-		-forcecrawldelay 0 \
-		-maxcontentsize 300000 \
-		-htmlonly \
-		-nolengthen \
-		-outputfile s3://<your-s3-bucket>/ccdemo-output
+			export HADOOP_CONF_DIR=/etc/hadoop/conf
+			export AWS_ACCESS_KEY_ID=xxxxx
+			export AWS_SECRET_KEY=yyyyy
+			export HADOOP_CLASSPATH=`hadoop classpath`
+
+    1. Finally run the job as  
+
+			./bin/flink run -m yarn-cluster -yn 2 -p 1 ../ccdemo/ccdemo-flink-crawler-tool-1.0-SNAPSHOT.jar \
+			-commoncrawl 2017-22 \
+			-seedurls ../ccdemo/common-crawl-seed-urls.txt \
+			-fetcherspertask 50 \
+			-forcecrawldelay 0 \
+			-maxcontentsize 300000 \
+			-htmlonly \
+			-nolengthen \
+			-outputfile s3://su-flink-crawler/ccdemo/ccdemo-output
+
 
 1. In the Resource Manager UI you should now see an Application running. Click on the ApplicationMaster link for it to see the Flink Job Manager UI
 
